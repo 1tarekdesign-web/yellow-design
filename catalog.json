@@ -309,6 +309,43 @@
    "printed": "465 ل.س"
   },
   {
+   "id": "p46",
+   "category": "أقلام",
+   "name": "قلم معدني اسود وفضي",
+   "images": [
+    {
+     "thumb": "images/img053-thumb.jpg",
+     "full": "images/img053-full.jpg"
+    }
+   ],
+   "raw": "150 ل.س",
+   "printed": "200 ل.س"
+  },
+  {
+   "id": "p48",
+   "category": "أقلام",
+   "name": "طقم قلم وميدالية بعلبة هدايا",
+   "images": [
+    {
+     "thumb": "images/img055-thumb.jpg",
+     "full": "images/img055-full.jpg"
+    }
+   ]
+  },
+  {
+   "id": "p49",
+   "category": "أقلام",
+   "name": "قلم معدني أسود وذهبي",
+   "images": [
+    {
+     "thumb": "images/img056-thumb.jpg",
+     "full": "images/img056-full.jpg"
+    }
+   ],
+   "raw": "15 ل.س",
+   "printed": "20 ل.س"
+  },
+  {
    "id": "p62",
    "category": "دفاتر نوت بوك",
    "name": "دفتر سلك أبيض",
@@ -364,6 +401,313 @@
    "code": "NB72",
    "raw": "240 ل.س",
    "printed": "350 ل.س"
+  },
+  {
+   "id": "p78",
+   "category": "أقلام",
+   "name": "قلم موديل 025",
+   "images": [
+    {
+     "thumb": "images/img087-thumb.jpg",
+     "full": "images/img087-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام: أزرق معدني، أسود، خمري",
+   "code": "025",
+   "raw": "40 ل.س",
+   "printed": "45 ل.س"
+  },
+  {
+   "id": "p79",
+   "category": "أقلام",
+   "name": "قلم موديل 1016",
+   "images": [
+    {
+     "thumb": "images/img088-thumb.jpg",
+     "full": "images/img088-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام فضية بحلقات ملونة",
+   "code": "1016",
+   "raw": "35 ل.س",
+   "printed": "40 ل.س"
+  },
+  {
+   "id": "p80",
+   "category": "أقلام",
+   "name": "قلم موديل 460",
+   "images": [
+    {
+     "thumb": "images/img089-thumb.jpg",
+     "full": "images/img089-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام: أحمر، أسود، أزرق، أخضر",
+   "code": "460",
+   "raw": "40 ل.س",
+   "printed": "45 ل.س"
+  },
+  {
+   "id": "p81",
+   "category": "أقلام",
+   "name": "قلم موديل 602",
+   "images": [
+    {
+     "thumb": "images/img090-thumb.jpg",
+     "full": "images/img090-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام بيضاء: أخضر، أزرق، أسود، أحمر",
+   "code": "602",
+   "raw": "25 ل.س",
+   "printed": "30 ل.س"
+  },
+  {
+   "id": "p82",
+   "category": "أقلام",
+   "name": "قلم موديل 982",
+   "images": [
+    {
+     "thumb": "images/img091-thumb.jpg",
+     "full": "images/img091-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام داكنة: أزرق، كحلي، خمري",
+   "code": "982",
+   "raw": "30 ل.س",
+   "printed": "35 ل.س"
+  },
+  {
+   "id": "p83",
+   "category": "أقلام",
+   "name": "قلم موديل 963",
+   "images": [
+    {
+     "thumb": "images/img092-thumb.jpg",
+     "full": "images/img092-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام معدنية: وردي، كحلي، أزرق، أبيض",
+   "code": "963",
+   "raw": "40 ل.س",
+   "printed": "45 ل.س"
+  },
+  {
+   "id": "p84",
+   "category": "أقلام",
+   "name": "قلم موديل 598",
+   "images": [
+    {
+     "thumb": "images/img093-thumb.jpg",
+     "full": "images/img093-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام بيضاء: أزرق، أحمر، أخضر، برتقالي",
+   "code": "598",
+   "raw": "30 ل.س",
+   "printed": "35 ل.س"
+  },
+  {
+   "id": "p85",
+   "category": "أقلام",
+   "name": "قلم موديل 975",
+   "images": [
+    {
+     "thumb": "images/img094-thumb.jpg",
+     "full": "images/img094-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام بيضاء مضلعة",
+   "code": "975",
+   "raw": "30 ل.س",
+   "printed": "35 ل.س"
+  },
+  {
+   "id": "p86",
+   "category": "أقلام",
+   "name": "قلم موديل 808",
+   "images": [
+    {
+     "thumb": "images/img095-thumb.jpg",
+     "full": "images/img095-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام شفافة متدرجة",
+   "code": "808",
+   "raw": "55 ل.س",
+   "printed": "60 ل.س"
+  },
+  {
+   "id": "p87",
+   "category": "أقلام",
+   "name": "قلم موديل 2025",
+   "images": [
+    {
+     "thumb": "images/img096-thumb.jpg",
+     "full": "images/img096-full.jpg"
+    }
+   ],
+   "contents": "قلم معدني فضي بمشبك طويل",
+   "code": "2025",
+   "raw": "45 ل.س",
+   "printed": "50 ل.س"
+  },
+  {
+   "id": "p88",
+   "category": "أقلام",
+   "name": "قلم موديل 717",
+   "images": [
+    {
+     "thumb": "images/img097-thumb.jpg",
+     "full": "images/img097-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام مع حامل جوال",
+   "code": "717",
+   "raw": "45 ل.س",
+   "printed": "50 ل.س"
+  },
+  {
+   "id": "p89",
+   "category": "أقلام",
+   "name": "قلم موديل 1319",
+   "images": [
+    {
+     "thumb": "images/img098-thumb.jpg",
+     "full": "images/img098-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام سوداء",
+   "code": "1319",
+   "raw": "45 ل.س",
+   "printed": "50 ل.س"
+  },
+  {
+   "id": "p90",
+   "category": "أقلام",
+   "name": "قلم موديل 525",
+   "images": [
+    {
+     "thumb": "images/img099-thumb.jpg",
+     "full": "images/img099-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام بغطاء فضي: بني، كحلي، أسود",
+   "code": "525",
+   "raw": "95 ل.س",
+   "printed": "100 ل.س"
+  },
+  {
+   "id": "p91",
+   "category": "أقلام",
+   "name": "قلم موديل 526",
+   "images": [
+    {
+     "thumb": "images/img100-thumb.jpg",
+     "full": "images/img100-full.jpg"
+    }
+   ],
+   "contents": "3 أقلام بغطاء فضي: خمري، أخضر، كحلي",
+   "code": "526",
+   "raw": "95 ل.س",
+   "printed": "100 ل.س"
+  },
+  {
+   "id": "p93",
+   "category": "أقلام",
+   "name": "قلم موديل 835",
+   "images": [
+    {
+     "thumb": "images/img102-thumb.jpg",
+     "full": "images/img102-full.jpg"
+    }
+   ],
+   "contents": "4 أقلام معدنية: أخضر، أزرق، أحمر، كحلي",
+   "code": "835",
+   "raw": "45 ل.س",
+   "printed": "50 ل.س"
+  },
+  {
+   "id": "p101",
+   "category": "أقلام",
+   "name": "قلم معدن مع غطاء 039",
+   "images": [
+    {
+     "thumb": "images/img115-thumb.jpg",
+     "full": "images/img115-full.jpg"
+    }
+   ],
+   "code": "039",
+   "raw": "210 ل.س",
+   "printed": "225 ل.س"
+  },
+  {
+   "id": "p102",
+   "category": "أقلام",
+   "name": "قلم معدن مع غطاء 038",
+   "images": [
+    {
+     "thumb": "images/img116-thumb.jpg",
+     "full": "images/img116-full.jpg"
+    },
+    {
+     "thumb": "images/img054-thumb.jpg",
+     "full": "images/img054-full.jpg"
+    }
+   ],
+   "code": "038",
+   "raw": "85 ل.س",
+   "printed": "100 ل.س"
+  },
+  {
+   "id": "p103",
+   "category": "أقلام",
+   "name": "قلم معدن مع غطاء 036 — 3 ألوان",
+   "images": [
+    {
+     "thumb": "images/img117-thumb.jpg",
+     "full": "images/img117-full.jpg"
+    },
+    {
+     "thumb": "images/img057-thumb.jpg",
+     "full": "images/img057-full.jpg"
+    }
+   ],
+   "code": "036",
+   "raw": "85 ل.س",
+   "printed": "100 ل.س"
+  },
+  {
+   "id": "p104",
+   "category": "أقلام",
+   "name": "قلم معدن مع غطاء 037",
+   "images": [
+    {
+     "thumb": "images/img118-thumb.jpg",
+     "full": "images/img118-full.jpg"
+    },
+    {
+     "thumb": "images/img058-thumb.jpg",
+     "full": "images/img058-full.jpg"
+    }
+   ],
+   "code": "037",
+   "raw": "55 ل.س",
+   "printed": "65 ل.س"
+  },
+  {
+   "id": "p105",
+   "category": "أقلام",
+   "name": "قلم معدن مع غطاء 035",
+   "images": [
+    {
+     "thumb": "images/img119-thumb.jpg",
+     "full": "images/img119-full.jpg"
+    }
+   ],
+   "code": "035",
+   "raw": "46 ل.س",
+   "printed": "56 ل.س"
   }
  ]
 }
