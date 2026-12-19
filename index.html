@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>كتالوج المفكرات والدفاتر</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-silver: #C7CAD1;
+            --color-silver-light: #EDEEF1;
+            --color-bg: #F4F5F6;
+            --color-kiwi: #8DC63F;
+            --color-kiwi-dark: #5E9A26;
+            --color-kiwi-soft: #EFF7E2;
+            --color-white: #ffffff;
+            --color-ink: #20242A;
+            --border-radius: 12px;
+            --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+            --shadow-hover: 0 10px 20px rgba(0,0,0,0.12);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            background-color: var(--color-bg);
+            color: var(--color-ink);
+            line-height: 1.6;
+            overflow-x: clip;
+        }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; outline: none; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+        .header {
+            background-color: var(--color-white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: var(--shadow-sm);
+            padding: 14px 0;
+        }
+        .header-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .page-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--color-ink);
+        }
+        .search-wrapper {
+            position: relative;
+            flex: 1;
+            min-width: 220px;
+            max-width: 340px;
+        }
+        .search-input {
+            width: 100%;
+            padding: 10px 16px 10px 40px;
+            border: 1px solid var(--color-silver);
+            border-radius: 24px;
+            font-family: inherit;
+            font-size: 0.9rem;
+        }
+        .search-input:focus {
+            border-color: var(--color-kiwi);
+            box-shadow: 0 0 0 3px var(--color-kiwi-soft);
+            outline: none;
+        }
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--color-silver);
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        .filters-bar {
+            background: var(--color-white);
+            padding: 12px 0;
+            margin-bottom: 18px;
+            border-top: 1px solid var(--color-silver-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .filter-chip {
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: var(--color-silver-light);
+            color: var(--color-ink);
+            font-size: 0.85rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .filter-chip.active {
+            background: var(--color-kiwi);
+            color: var(--color-white);
+        }
+        .results-count {
+            font-size: 0.85rem;
+            color: #6B7280;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            padding-bottom: 40px;
+        }
+        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (min-width: 1024px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+        .card {
+            background: var(--color-white);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(199, 202, 209, 0.35);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--color-kiwi);
+        }
+        .card-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%;
+            background: var(--color-bg);
+            overflow: hidden;
+        }
+        .card-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .card-content {
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .card-category { font-size: 0.75rem; color: #8A9099; margin-bottom: 4px; }
+        .card-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; line-height: 1.35; }
+        .card-code { font-size: 0.8rem; color: var(--color-kiwi-dark); font-weight: 600; margin-bottom: 8px; }
+        .card-prices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+        .price-pill { font-size: 0.75rem; padding: 4px 8px; border-radius: 12px; font-weight: 700; }
+        .price-raw { background: var(--color-silver-light); color: var(--color-ink); }
+        .price-printed { background: var(--color-kiwi-soft); color: var(--color-kiwi-dark); }
+        .price-note { flex-basis: 100%; font-size: 0.7rem; color: var(--color-ink); opacity: 0.65; font-weight: 600; }
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(18, 22, 27, 0.92);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .lightbox.active { display: flex; }
+        .lb-close {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+            font-size: 1.3rem;
+        }
+        .lb-img {
+            max-width: 92vw;
+            max-height: 65vh;
+            border-radius: 12px;
+            object-fit: contain;
+        }
+        .lb-info {
+            background: #fff;
+            border-radius: 16px;
+            padding: 14px 18px;
+            margin-top: 14px;
+            max-width: 520px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <h1 class="page-title">كتالوج المفكرات والدفاتر</h1>
+            <div class="search-wrapper">
+                <svg class="search-icon" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                <input type="text" id="searchInput" class="search-input" placeholder="بحث باسم أو كود المنتج...">
+            </div>
+        </div>
+    </header>
+
+    <div class="filters-bar">
+        <div class="container">
+            <div class="filters" id="filters"></div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="results-count" id="resultsCount"></div>
+        <div class="product-grid" id="productGrid"></div>
+    </main>
+
+    <div class="lightbox" id="lightbox" onclick="if(event.target===this) closeLb()">
+        <button class="lb-close" onclick="closeLb()" aria-label="إغلاق">×</button>
+        <img src="" alt="" class="lb-img" id="lbImg">
+        <div class="lb-info">
+            <div class="card-category" id="lbCat"></div>
+            <h2 class="card-title" id="lbTitle"></h2>
+            <div class="card-code" id="lbCode"></div>
+            <div class="card-prices" id="lbPrices"></div>
+        </div>
+    </div>
+
+    <script>
+        const ALLOWED_CATS = ['دفاتر نوت بوك', 'أجندة جيب', 'أجندات', 'أجندة بيز واسفنج'];
+        const EXTRA_AMOUNT = 1500;
+        let products = [];
+        let activeCat = 'all';
+        let query = '';
+
+        function addExtraToPrice(str) {
+            if (!str) return '';
+            return String(str).replace(/\d[\d,]*/g, (m) => {
+                const num = parseInt(m.replace(/,/g, ''), 10);
+                if (isNaN(num)) return m;
+                return (num + EXTRA_AMOUNT).toLocaleString('en-US');
+            });
+        }
+
+        async function init() {
+            const res = await fetch('catalog.json');
+            const data = await res.json();
+            products = (data.products || [])
+                .filter(p => ALLOWED_CATS.includes(p.category))
+                .map(p => ({
+                    ...p,
+                    raw: addExtraToPrice(p.raw),
+                    printed: addExtraToPrice(p.printed)
+                }));
+            renderFilters();
+            renderGrid();
+        }
+
+        function renderFilters() {
+            const el = document.getElementById('filters');
+            const counts = {};
+            products.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+            const items = [{ key: 'all', label: `الكل (${products.length})` }]
+                .concat(ALLOWED_CATS.filter(c => counts[c]).map(c => ({ key: c, label: `${c} (${counts[c]})` })));
+            el.innerHTML = '';
+            items.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-chip' + (activeCat === item.key ? ' active' : '');
+                btn.textContent = item.label;
+                btn.onclick = () => {
+                    activeCat = item.key;
+                    renderFilters();
+                    renderGrid();
+                };
+                el.appendChild(btn);
+            });
+        }
+
+        function renderGrid() {
+            const filtered = products.filter(p => {
+                if (activeCat !== 'all' && p.category !== activeCat) return false;
+                if (query) {
+                    const hay = `${p.name} ${p.code || ''} ${p.category}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+            document.getElementById('resultsCount').textContent = `تم العثور على ${filtered.length} منتج`;
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            filtered.forEach(p => {
+                const thumb = p.images && p.images[0] ? p.images[0].thumb : '';
+                const qty = p.qty || 100;
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openLb(p);
+                card.innerHTML = `
+                    <div class="card-img-wrapper">
+                        <img src="${thumb}" alt="${p.name}" class="card-img" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <div class="card-category">${p.category}</div>
+                        <h3 class="card-title">${p.name}</h3>
+                        ${p.code ? `<div class="card-code">${p.code}</div>` : ''}
+                        <div class="card-prices">
+                            ${p.raw ? `<span class="price-pill price-raw">خام: ${p.raw}</span>` : ''}
+                            ${p.printed ? `<span class="price-pill price-printed">مطبوع: ${p.printed}</span>` : ''}
+                            ${(p.raw || p.printed) ? `<div class="price-note">×${qty} — السعر لـ ${qty} قطعة</div>` : ''}
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openLb(p) {
+            const full = p.images && p.images[0] ? (p.images[0].full || p.images[0].thumb) : '';
+            const qty = p.qty || 100;
+            document.getElementById('lbImg').src = full;
+            document.getElementById('lbCat').textContent = p.category;
+            document.getElementById('lbTitle').textContent = p.name;
+            document.getElementById('lbCode').textContent = p.code || '';
+            let pricesHtml = '';
+            if (p.raw) pricesHtml += `<span class="price-pill price-raw">خام: ${p.raw}</span>`;
+            if (p.printed) pricesHtml += `<span class="price-pill price-printed">مطبوع: ${p.printed}</span>`;
+            if (p.raw || p.printed) pricesHtml += `<div class="price-note">×${qty} — السعر لـ ${qty} قطعة</div>`;
+            document.getElementById('lbPrices').innerHTML = pricesHtml;
+            document.getElementById('lightbox').classList.add('active');
+        }
+
+        function closeLb() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.getElementById('lbImg').removeAttribute('src');
+        }
+
+        document.getElementById('searchInput').addEventListener('input', (e) => {
+            query = e.target.value.trim().toLowerCase();
+            renderGrid();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeLb();
+        });
+
+        init();
+    </script>
+</body>
+</html>
